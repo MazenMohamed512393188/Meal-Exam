@@ -111,6 +111,8 @@ categories.addEventListener('click', async function () {
 
     displayCategories(categoriesData.categories.slice(0, 20))
 
+    closeMenu();
+
 })
 
 let areaData = ''
@@ -159,6 +161,8 @@ area.addEventListener('click', async function () {
 
     displayArea()
 
+    closeMenu();
+
 })
 
 async function getAreaMeals(area) {
@@ -200,7 +204,7 @@ function displayMeals(arr) {
     } else {
 
         rowData.innerHTML = cartona;
-        
+
 
     }
 
@@ -266,6 +270,8 @@ ingredients.addEventListener('click', async function () {
     await getIngredients()
 
     displayIngredients(ingredientsData.meals.slice(0, 20))
+
+    closeMenu();
 
 })
 
@@ -447,6 +453,8 @@ contact.addEventListener('click', function () {
 
     showContacts()
 
+    closeMenu();
+
 })
 
 let detailsData = ''
@@ -533,6 +541,8 @@ search.addEventListener('click', function () {
 
     showSearch()
 
+    closeMenu();
+
 })
 
 async function searchByLetter(letter) {
@@ -615,13 +625,13 @@ async function startApp() {
         let response = await fetch('https://www.themealdb.com/api/json/v1/1/search.php?s=');
 
         let data = await response.json();
-        
+
         if (data.meals) {
 
-             displayMeals(data.meals.slice(0, 20));
+            displayMeals(data.meals.slice(0, 20));
 
         }
-       
+
     } catch (error) {
 
         console.log(error);
@@ -640,11 +650,11 @@ const navLinks = document.querySelectorAll(".nav-tab .links ul li");
 function toggleMenu() {
 
     let navTabWidth = document.querySelector(".nav-tab").offsetWidth;
-    
+
     if (sideNavMenu.style.left === "0px") {
 
         sideNavMenu.style.left = `-${navTabWidth}px`;
-        
+
         openCloseIcon.classList.remove("fa-x");
 
         openCloseIcon.classList.add("fa-align-justify");
@@ -658,7 +668,7 @@ function toggleMenu() {
     } else {
 
         sideNavMenu.style.left = "0px";
-        
+
         openCloseIcon.classList.remove("fa-align-justify");
 
         openCloseIcon.classList.add("fa-x");
@@ -684,3 +694,20 @@ $(document).ready(function () {
     $(".side-nav-menu").css("left", `-${navTabWidth}px`);
 
 });
+
+function closeMenu() {
+
+    let navTabWidth = document.querySelector(".nav-tab").offsetWidth;
+
+    sideNavMenu.style.left = `-${navTabWidth}px`;
+
+    openCloseIcon.classList.remove("fa-x");
+
+    openCloseIcon.classList.add("fa-align-justify");
+
+    navLinks.forEach(link => {
+
+        link.style.top = "300px";
+        
+    });
+}
